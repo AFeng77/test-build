@@ -11,6 +11,7 @@ on:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: windows-latest
@@ -40,14 +41,24 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: List build output
+        run: ls -la dist-electron/
+        shell: bash
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: app-${{ matrix.platform }}
           path: |
-            dist-electron/*-unpacked/
+            dist-electron/win-unpacked/
+            dist-electron/mac/
+            dist-electron/mac-arm64/
+            dist-electron/linux-unpacked/
             dist-electron/*.exe
             dist-electron/*.dmg
+            dist-electron/*.zip
             dist-electron/*.AppImage
+            dist-electron/*.deb
+            dist-electron/*.rpm
+          if-no-files-found: warn
           retention-days: 30
-
