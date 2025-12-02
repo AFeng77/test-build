@@ -1,0 +1,82 @@
+{
+  "name": "hello-world",
+  "displayName": "Hello World 示例插件",
+  "version": "1.0.0",
+  "description": "一个简单的Hello World插件，演示基本的命令和菜单注册",
+  "author": "Demo",
+  
+  "activationEvents": [
+    "onCommand:hello.sayHello",
+    "onCommand:hello.askName",
+    "onStartupFinished"
+  ],
+  
+  "main": "./index.ts",
+  
+  "contributes": {
+    "commands": [
+      {
+        "command": "hello.sayHello",
+        "title": "说 Hello",
+        "category": "Hello",
+        "icon": "👋"
+      },
+      {
+        "command": "hello.askName",
+        "title": "询问姓名",
+        "category": "Hello",
+        "icon": "❓"
+      },
+      {
+        "command": "hello.showTime",
+        "title": "显示当前时间",
+        "category": "Hello",
+        "icon": "🕐"
+      }
+    ],
+    
+    "menus": {
+      "menubar.help": [
+        {
+          "command": "hello.sayHello",
+          "group": "hello",
+          "order": 1
+        },
+        {
+          "command": "hello.askName",
+          "group": "hello",
+          "order": 2
+        }
+      ],
+      "toolbar": [
+        {
+          "command": "hello.sayHello",
+          "order": 100
+        },
+        {
+          "command": "hello.showTime",
+          "order": 101
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "hello.sayHello"
+        },
+        {
+          "command": "hello.askName"
+        },
+        {
+          "command": "hello.showTime"
+        }
+      ]
+    },
+    
+    "keybindings": [
+      {
+        "command": "hello.sayHello",
+        "key": "ctrl+shift+h"
+      }
+    ]
+  }
+}
+

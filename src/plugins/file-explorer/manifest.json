@@ -1,0 +1,143 @@
+{
+  "name": "file-explorer",
+  "displayName": "文件浏览器插件",
+  "version": "1.0.0",
+  "description": "模拟文件浏览器功能，演示视图和更复杂的命令交互",
+  "author": "Demo",
+  
+  "activationEvents": [
+    "onView:fileExplorer",
+    "onCommand:fileExplorer.newFile",
+    "*"
+  ],
+  
+  "main": "./index.ts",
+  
+  "contributes": {
+    "commands": [
+      {
+        "command": "fileExplorer.newFile",
+        "title": "新建文件",
+        "category": "文件",
+        "icon": "📄"
+      },
+      {
+        "command": "fileExplorer.newFolder",
+        "title": "新建文件夹",
+        "category": "文件",
+        "icon": "📁"
+      },
+      {
+        "command": "fileExplorer.refresh",
+        "title": "刷新",
+        "category": "文件",
+        "icon": "🔄"
+      },
+      {
+        "command": "fileExplorer.delete",
+        "title": "删除",
+        "category": "文件",
+        "icon": "🗑️"
+      },
+      {
+        "command": "fileExplorer.rename",
+        "title": "重命名",
+        "category": "文件",
+        "icon": "✏️"
+      }
+    ],
+    
+    "menus": {
+      "menubar.file": [
+        {
+          "command": "fileExplorer.newFile",
+          "group": "1_new",
+          "order": 1
+        },
+        {
+          "command": "fileExplorer.newFolder",
+          "group": "1_new",
+          "order": 2
+        }
+      ],
+      "toolbar": [
+        {
+          "command": "fileExplorer.newFile",
+          "order": 1
+        },
+        {
+          "command": "fileExplorer.newFolder",
+          "order": 2
+        },
+        {
+          "command": "fileExplorer.refresh",
+          "order": 3
+        }
+      ],
+      "contextmenu": [
+        {
+          "command": "fileExplorer.newFile",
+          "group": "1_new",
+          "when": "viewId == 'fileExplorer'"
+        },
+        {
+          "command": "fileExplorer.newFolder",
+          "group": "1_new",
+          "when": "viewId == 'fileExplorer'"
+        },
+        {
+          "command": "fileExplorer.rename",
+          "group": "2_edit",
+          "when": "selectedFile"
+        },
+        {
+          "command": "fileExplorer.delete",
+          "group": "2_edit",
+          "when": "selectedFile"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "fileExplorer.newFile"
+        },
+        {
+          "command": "fileExplorer.newFolder"
+        },
+        {
+          "command": "fileExplorer.refresh"
+        }
+      ]
+    },
+    
+    "viewContainers": {
+      "sidebar": [
+        {
+          "id": "explorer",
+          "title": "资源管理器",
+          "icon": "📂"
+        }
+      ]
+    },
+    
+    "views": {
+      "explorer": [
+        {
+          "id": "fileExplorer",
+          "name": "文件浏览器"
+        }
+      ]
+    },
+    
+    "keybindings": [
+      {
+        "command": "fileExplorer.newFile",
+        "key": "ctrl+n"
+      },
+      {
+        "command": "fileExplorer.refresh",
+        "key": "ctrl+r"
+      }
+    ]
+  }
+}
+
